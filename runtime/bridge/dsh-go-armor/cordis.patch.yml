@@ -1,0 +1,11 @@
+# Layer applied when a profile lists this bundle (`dsh plugin add dsh-go-armor` on a remote
+# host). The dsh-app runtime loads it by path from /etc/dsh-app/dsh-web.patch.yml instead;
+# both entry points carry the same defaults, and $DSH_HOME/dsh-go-armor/config.json wins
+# over them at read time.
+- insert:
+    - id: dsh-go-armor
+      name: dsh-go-armor
+      config:
+        enabled: true
+        order: -100000
+        boostOrder: -50000
