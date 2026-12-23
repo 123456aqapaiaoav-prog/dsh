@@ -44,7 +44,11 @@ jobs:
     timeout-minutes: 240
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        # The repo uses the sha256 object format; actions/checkout fetches by raw SHA and
+        # cannot find it here, so clone the branch shallowly instead.
+        run: |
+          git clone --depth 1 --branch "${GITHUB_REF_NAME:-main}" "https://github.com/${GITHUB_REPOSITORY}.git" .
+          git log -1 --oneline
 
       - name: Free disk space
         run: |
