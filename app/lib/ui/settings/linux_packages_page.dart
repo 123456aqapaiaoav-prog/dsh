@@ -90,7 +90,7 @@ class _LinuxPackagesPageState extends ConsumerState<LinuxPackagesPage> {
     final colors = DshColors.of(context);
     return AppPage.list(
       title: '安装 Linux 软件包',
-      subtitle: '跑在本机 runtime 的 Linux 环境里（apt），终端与 AI 的 bash 都能直接用',
+      subtitle: const Text('跑在本机 runtime 的 Linux 环境里（apt），终端与 AI 的 bash 都能直接用'),
       children: [
         if (_error != null)
           SettingsSection(
